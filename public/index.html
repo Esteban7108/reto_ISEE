@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillRadar — Tendencias del Mercado Laboral</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Decorative background ── -->
+<div class="sr-grid-bg" aria-hidden="true"></div>
+
+<!-- ── Navbar ── -->
+<nav class="navbar border-bottom border-secondary border-opacity-25">
+  <div class="container-lg">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+      <span class="sr-logo-mark">◈</span>
+      <span>SkillRadar</span>
+    </a>
+    <span class="text-secondary font-monospace small">Inteligencia de habilidades en tiempo real</span>
+  </div>
+</nav>
+
+<!-- ── Main ── -->
+<main class="container-lg py-5">
+
+  <!-- Config warning -->
+  <div class="alert alert-warning d-flex align-items-center gap-2 mb-4 d-none" id="config-warning" role="alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span id="config-warning-msg"></span>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SEARCH PANEL
+  ══════════════════════════════════════════ -->
+  <section id="search-panel">
+    <div class="sr-section-label mb-2">// CONFIGURAR BÚSQUEDA</div>
+    <h1 class="sr-hero-title mb-5">¿Qué rol quieres <br><span class="sr-accent">analizar?</span></h1>
+
+    <div class="card sr-card mb-4">
+      <div class="card-body p-4">
+        <div class="row g-3">
+
+          <!-- Job title -->
+          <div class="col-12 col-md-6">
+            <label for="job-title" class="form-label sr-label">Puesto de trabajo</label>
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-secondary">
+                <i class="bi bi-briefcase text-secondary"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control sr-input"
+                id="job-title"
+                placeholder="ej. Data Scientist, Frontend Developer, DevOps..."
+              />
+            </div>
+          </div>
+
+          <!-- Country -->
+          <div class="col-6 col-md-3">
+            <label for="country" class="form-label sr-label">País</label>
+            <select class="form-select sr-input" id="country">
+              <option value="us">🇺🇸 Estados Unidos</option>
+              <option value="gb">🇬🇧 Reino Unido</option>
+              <option value="de">🇩🇪 Alemania</option>
+              <option value="ca">🇨🇦 Canadá</option>
+              <option value="au">🇦🇺 Australia</option>
+              <option value="br">🇧🇷 Brasil</option>
+              <option value="in">🇮🇳 India</option>
+              <option value="fr">🇫🇷 Francia</option>
+              <option value="es">🇪🇸 España</option>
+              <option value="mx">🇲🇽 México</option>
+            </select>
+          </div>
+
+          <!-- Results count -->
+          <div class="col-6 col-md-3">
+            <label for="results-count" class="form-label sr-label">Vacantes a analizar</label>
+            <select class="form-select sr-input" id="results-count">
+              <option value="20">20 vacantes</option>
+              <option value="30" selected>30 vacantes</option>
+              <option value="50">50 vacantes</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <button class="btn sr-btn-analyze" id="analyze-btn">
+      <span class="sr-btn-icon">◈</span>
+      Analizar Mercado
+      <i class="bi bi-arrow-right ms-1"></i>
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       STATUS PANEL
+  ══════════════════════════════════════════ -->
+  <section id="status-panel" class="d-none">
+    <div class="sr-section-label mb-4">// PROCESANDO</div>
+
+    <div class="card sr-card p-4">
+      <div class="d-flex flex-column gap-3" id="steps-container">
+
+        <div class="sr-step d-flex align-items-center gap-3" id="step-1">
+          <div class="sr-step-dot flex-shrink-0"></div>
+          <div>
+            <div class="sr-step-label">Consultando Adzuna API</div>
+            <div class="sr-step-sub font-monospace small text-secondary" id="step-1-sub"></div>
+          </div>
+        </div>
+
+        <div class="sr-step d-flex align-items-center gap-3" id="step-2">
+          <div class="sr-step-dot flex-shrink-0"></div>
+          <div>
+            <div class="sr-step-label">Procesando vacantes con Gemini AI</div>
+            <div class="sr-step-sub font-monospace small text-secondary" id="step-2-sub"></div>
+          </div>
+        </div>
+
+        <div class="sr-step d-flex align-items-center gap-3" id="step-3">
+          <div class="sr-step-dot flex-shrink-0"></div>
+          <div>
+            <div class="sr-step-label">Calculando tendencias</div>
+            <div class="sr-step-sub font-monospace small text-secondary" id="step-3-sub"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ERROR PANEL
+  ══════════════════════════════════════════ -->
+  <section id="error-panel" class="d-none text-center py-5">
+    <div class="sr-error-icon mb-3"><i class="bi bi-exclamation-octagon"></i></div>
+    <h3 class="fw-bold mb-2">Algo salió mal</h3>
+    <p class="text-secondary font-monospace small mb-4 mx-auto" style="max-width:480px" id="error-msg"></p>
+    <button class="btn btn-outline-secondary" onclick="resetUI()">
+      <i class="bi bi-arrow-left me-1"></i> Volver a intentar
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       RESULTS PANEL
+  ══════════════════════════════════════════ -->
+  <section id="results-panel" class="d-none">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
+      <div>
+        <div class="sr-section-label mb-1">// RESULTADOS</div>
+        <h2 class="fw-bold mb-1" id="results-title"></h2>
+        <p class="text-secondary font-monospace small mb-0" id="results-meta"></p>
+      </div>
+      <button class="btn btn-outline-secondary btn-sm" onclick="resetUI()">
+        <i class="bi bi-arrow-left me-1"></i> Nueva búsqueda
+      </button>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card sr-card sr-card-trending h-100">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="sr-stat-icon sr-stat-icon--trending">
+              <i class="bi bi-arrow-up-right"></i>
+            </div>
+            <div>
+              <div class="sr-stat-num text-trending" id="count-trending">0</div>
+              <div class="sr-stat-label">En alza</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card sr-card sr-card-stable h-100">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="sr-stat-icon sr-stat-icon--stable">
+              <i class="bi bi-arrow-right"></i>
+            </div>
+            <div>
+              <div class="sr-stat-num text-stable" id="count-stable">0</div>
+              <div class="sr-stat-label">Estables</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card sr-card sr-card-declining h-100">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="sr-stat-icon sr-stat-icon--declining">
+              <i class="bi bi-arrow-down-right"></i>
+            </div>
+            <div>
+              <div class="sr-stat-num text-declining" id="count-declining">0</div>
+              <div class="sr-stat-label">En baja</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card sr-card h-100">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="sr-stat-icon sr-stat-icon--total">
+              <i class="bi bi-hexagon"></i>
+            </div>
+            <div>
+              <div class="sr-stat-num text-purple" id="count-total">0</div>
+              <div class="sr-stat-label">Habilidades únicas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <ul class="nav sr-nav-tabs mb-4">
+      <li class="nav-item">
+        <button class="nav-link active sr-tab" data-filter="all">
+          <i class="bi bi-grid me-1"></i> Todas
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link sr-tab" data-filter="trending">
+          <i class="bi bi-arrow-up-right me-1"></i> En alza
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link sr-tab" data-filter="stable">
+          <i class="bi bi-arrow-right me-1"></i> Estables
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link sr-tab" data-filter="declining">
+          <i class="bi bi-arrow-down-right me-1"></i> En baja
+        </button>
+      </li>
+    </ul>
+
+    <!-- Skills grid -->
+    <div class="row g-3 mb-5" id="skills-grid"></div>
+
+    <!-- Bar chart -->
+    <div class="card sr-card mb-4">
+      <div class="card-body p-4">
+        <div class="sr-section-label mb-3">// TOP 15 HABILIDADES</div>
+        <div id="bar-chart"></div>
+      </div>
+    </div>
+
+    <!-- Raw JSON accordion -->
+    <div class="accordion sr-accordion mb-4" id="json-accordion">
+      <div class="accordion-item border-secondary border-opacity-25">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed sr-accordion-btn font-monospace small" type="button"
+            data-bs-toggle="collapse" data-bs-target="#json-collapse">
+            <i class="bi bi-braces me-2"></i> Ver JSON crudo
+          </button>
+        </h2>
+        <div id="json-collapse" class="accordion-collapse collapse" data-bs-parent="#json-accordion">
+          <div class="accordion-body p-0">
+            <pre class="sr-raw-json m-0" id="raw-json"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- ── Footer ── -->
+<footer class="border-top border-secondary border-opacity-25 py-3 mt-auto">
+  <div class="container-lg text-center font-monospace text-secondary" style="font-size:0.72rem">
+    SkillRadar · Powered by Adzuna API + Gemini AI
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
